@@ -1,0 +1,13 @@
+.env
+*.sqlite3
+*.sqlite3-*
+__pycache__/
+.venv/
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/obj/
+unity/UserSettings/
+unity/Builds/
+*.apk
+*.aab
