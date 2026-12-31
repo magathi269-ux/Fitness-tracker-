@@ -1,0 +1,34 @@
+name: Deploy website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['play/**','index.html','.github/workflows/website.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: better-me-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check play/app.js
+          node --check play/world.js
+          node play/tests/smoke.cjs
+          mkdir -p dist
+          cp index.html .nojekyll dist/
+          cp -R play dist/play
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deployment

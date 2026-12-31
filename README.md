@@ -1,4 +1,8 @@
 # Better Me
+
+## New: playable 3D website
+
+The mobile-first WebGL edition is in [play/](play/README.md). Open the repository with GitHub Pages (Settings → Pages → Deploy from a branch → main → /(root)), or run `python -m http.server 8000` from the repository root and visit http://localhost:8000/play/. No backend or Unity needed for local play. Website controls, local storage, optional cloud connection, and limitations are described in that guide. For cross-origin cloud access set BETTERME_CORS_ORIGINS in the backend environment. Android/Capacitor packaging can follow later.
 **Your life. Your game. Your progress.**
 
 An original Android-first wellness life game, with an animated 3D Unity world and a persistent FastAPI backend. This is a source-complete **prototype/MVP**, not a production APK or a finished commercial game.

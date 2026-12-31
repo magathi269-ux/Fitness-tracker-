@@ -7,9 +7,12 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 load_dotenv()
 app=FastAPI(title="Better Me",version="0.1.0")
+origins=[x.strip() for x in os.getenv("BETTERME_CORS_ORIGINS","").split(",") if x.strip()]
+if origins: app.add_middleware(CORSMiddleware,allow_origins=origins,allow_methods=["GET","POST","PUT","DELETE"],allow_headers=["Authorization","Content-Type"])
 SUPA=os.getenv("SUPABASE_URL","").rstrip("/")
 ANON=os.getenv("SUPABASE_ANON_KEY","")
 DB=os.getenv("BETTERME_DB","betterme.sqlite3")
